@@ -208,8 +208,11 @@
         const rect = card.getBoundingClientRect();
         const px = (e.clientX - rect.left) / rect.width - 0.5;
         const py = (e.clientY - rect.top) / rect.height - 0.5;
+        // The slight scale-up keeps the card's edges under the pointer
+        // while tilted; without it, corner hovers shrink the edge away
+        // and fire a leave/enter flicker loop.
         card.style.transform =
-          'perspective(900px) rotateX(' + (-py * MAX_TILT) + 'deg) rotateY(' + (px * MAX_TILT) + 'deg)';
+          'perspective(900px) rotateX(' + (-py * MAX_TILT) + 'deg) rotateY(' + (px * MAX_TILT) + 'deg) scale(1.03)';
       });
       card.addEventListener('mouseleave', () => {
         card.style.transform = '';

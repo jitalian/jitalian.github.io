@@ -7,8 +7,21 @@ const isTouch = 'ontouchstart' in window || !window.matchMedia('(hover: hover) a
 cursor.style.display = 'none';
 
 if (!isTouch) {
+  // Over form fields the native text cursor shows instead of the dot
+  let overFormField = false;
+
+  document.querySelectorAll('input, textarea').forEach(field => {
+    field.addEventListener('mouseover', () => {
+      overFormField = true;
+      cursor.style.display = 'none';
+    });
+    field.addEventListener('mouseout', () => {
+      overFormField = false;
+    });
+  });
+
   document.addEventListener('mousemove', event => {
-    cursor.style.display = 'flex';
+    cursor.style.display = overFormField ? 'none' : 'flex';
     cursor.style.left = event.clientX + 'px';
     cursor.style.top = event.clientY + 'px';
   });
@@ -47,7 +60,7 @@ if (!isTouch) {
   });
 
   window.addEventListener('mouseover', event => {
-    cursor.style.display = 'flex';
+    cursor.style.display = overFormField ? 'none' : 'flex';
     cursor.style.left = event.clientX + 'px';
     cursor.style.top = event.clientY + 'px';
   });

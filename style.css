@@ -64,7 +64,7 @@ html {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 5rem clamp(1rem, 4vw, 2.5rem) 2.5rem;
+  padding: 4.5rem clamp(1rem, 4vw, 2.5rem) 3.5rem;
 }
 
 .page-inner {
@@ -97,11 +97,14 @@ html {
   border-radius: 50%;
   border: 2px solid var(--muted);
   background: transparent;
-  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: background 0.2s ease, border-color 0.2s ease,
+    box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 .page-dots a:hover {
   border-color: var(--accent);
+  background: rgba(98, 253, 226, 0.35);
+  transform: scale(1.4);
 }
 
 .page-dots a.active {
@@ -177,6 +180,12 @@ html {
 @media (hover: hover) and (pointer: fine) {
   * {
     cursor: none !important;
+  }
+
+  /* Form fields keep a real text cursor (the dot hides over them) */
+  input,
+  textarea {
+    cursor: text !important;
   }
 }
 
@@ -518,7 +527,7 @@ a {
 }
 
 .skills li {
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   font-weight: 500;
   color: var(--accent);
   background: var(--accent-soft);
@@ -539,6 +548,11 @@ a {
 }
 
 /* Expandable job cards: header always visible, bullets fold out */
+details.job:hover {
+  background: linear-gradient(180deg, rgba(45, 60, 88, 0.6), rgba(24, 34, 58, 0.6));
+  border-color: var(--accent-border);
+}
+
 details.job summary {
   list-style: none;
   cursor: none;
@@ -630,7 +644,7 @@ details.job:not([open]) summary .chev .chev-text::after {
 .job h2,
 .project h2 {
   font-family: var(--font-display);
-  font-size: 1.35rem;
+  font-size: 1.2rem;
   font-weight: 700;
   color: var(--text-bright);
   margin: 0;
@@ -649,13 +663,13 @@ details.job:not([open]) summary .chev .chev-text::after {
 
 .job .company {
   color: var(--muted);
-  font-size: 1rem;
+  font-size: 0.92rem;
   margin: 0.15rem 0 0;
   flex-basis: 100%;
 }
 
 .job .dates {
-  font-size: 0.88rem;
+  font-size: 0.8rem;
   font-weight: 500;
   color: var(--accent);
   background: var(--accent-soft);
@@ -670,7 +684,7 @@ details.job:not([open]) summary .chev .chev-text::after {
   margin: 0.85rem 0 0;
   padding-left: 1.2rem;
   list-style: square;
-  font-size: 0.97rem;
+  font-size: 0.9rem;
 }
 
 .job ul:not(.skills) li,
@@ -739,21 +753,31 @@ details.job:not([open]) summary .chev .chev-text::after {
   align-items: stretch;
 }
 
+/* Small full-view thumbnail floated into the top-right corner */
+.project .image-link {
+  float: right;
+  width: 13rem;
+  max-width: 45%;
+  margin: 0 0 0.6rem 1rem;
+}
+
 .project img {
   width: 100%;
-  max-height: 9rem;
-  object-fit: cover;
-  object-position: top;
-  border-radius: 12px;
+  border-radius: 10px;
   border: 1px solid var(--border);
-  margin-top: 1rem;
   display: block;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.project a:hover img {
-  transform: scale(1.02);
+.project .image-link:hover img {
+  transform: scale(1.04);
   box-shadow: 0 12px 36px rgba(2, 6, 23, 0.6);
+}
+
+.project::after {
+  content: '';
+  display: block;
+  clear: both;
 }
 
 /* ============================================================
