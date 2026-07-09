@@ -30,10 +30,13 @@
   /* ----------------------------------------------------------
      Scrollspy: highlight the nav tab for the section in view
      ---------------------------------------------------------- */
-  const navAnchors = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
-  const spySections = navAnchors
-    .map(a => document.getElementById(a.getAttribute('href').slice(1)))
-    .filter(Boolean);
+  const navAnchors = Array.from(
+    document.querySelectorAll('.nav-links a[href^="#"], .page-dots a[href^="#"]')
+  );
+  const spySections = [...new Set(navAnchors.map(a => a.getAttribute('href').slice(1)))]
+    .map(id => document.getElementById(id))
+    .filter(Boolean)
+    .sort((a, b) => a.offsetTop - b.offsetTop);
 
   if (navAnchors.length && spySections.length) {
     const setActive = () => {
