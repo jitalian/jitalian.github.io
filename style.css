@@ -25,8 +25,14 @@
 
 html {
   height: 100%;
-  background-color: var(--bg);
   scroll-behavior: smooth;
+  /* Ambient glows live on <html> so the particle canvas (z-index: -1)
+     can render above them but below the page content */
+  background:
+    radial-gradient(1100px 600px at 85% -10%, rgba(129, 140, 248, 0.12), transparent 60%),
+    radial-gradient(900px 550px at -10% 30%, rgba(98, 253, 226, 0.07), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
 }
 
 body {
@@ -35,12 +41,12 @@ body {
   font-family: var(--font-body);
   color: var(--text);
   line-height: 1.65;
-  /* Subtle ambient glows behind everything */
-  background:
-    radial-gradient(1100px 600px at 85% -10%, rgba(129, 140, 248, 0.12), transparent 60%),
-    radial-gradient(900px 550px at -10% 30%, rgba(98, 253, 226, 0.07), transparent 60%),
-    var(--bg);
-  background-attachment: fixed;
+  background: none;
+}
+
+/* Anchor targets stop below the fixed nav */
+section[id] {
+  scroll-margin-top: 5.5rem;
 }
 
 /* Hide the native cursor only on devices that actually hover */
