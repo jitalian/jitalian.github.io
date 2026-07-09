@@ -86,6 +86,20 @@
     link.addEventListener('click', e => e.stopPropagation());
   });
 
+  // Mark the experience page while any card is expanded; CSS adds
+  // bottom runway so the snap doesn't jump right at the last line
+  const experienceSection = document.getElementById('experience');
+  if (experienceSection) {
+    document.querySelectorAll('details.job').forEach(card => {
+      card.addEventListener('toggle', () => {
+        experienceSection.classList.toggle(
+          'has-open',
+          !!document.querySelector('details.job[open]')
+        );
+      });
+    });
+  }
+
 
   /* ----------------------------------------------------------
      Typing headline
