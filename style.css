@@ -334,6 +334,7 @@ a {
    Cards (shared)
    ============================================================ */
 .card {
+  position: relative;
   background: linear-gradient(180deg, rgba(30, 41, 59, 0.55), rgba(15, 23, 42, 0.55));
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -341,6 +342,26 @@ a {
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Cursor spotlight: a soft glow inside the card that follows the mouse
+   (the .spotlight span is injected by effects.js) */
+.spotlight {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+  background: radial-gradient(
+    16rem circle at var(--mx, 50%) var(--my, 50%),
+    rgba(98, 253, 226, 0.09),
+    transparent 65%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.card:hover .spotlight {
+  opacity: 1;
 }
 
 .card:hover {
@@ -919,8 +940,7 @@ button:hover {
 }
 
 /* ============================================================
-   Scroll reveal (uses the individual `translate` property so it
-   never fights the tilt effect's `transform`)
+   Scroll reveal
    ============================================================ */
 .reveal {
   opacity: 0;
@@ -931,12 +951,6 @@ button:hover {
 .reveal.visible {
   opacity: 1;
   translate: 0 0;
-}
-
-/* Tilt targets get a light 3D context */
-.tilt {
-  transform-style: preserve-3d;
-  will-change: transform;
 }
 
 /* ============================================================

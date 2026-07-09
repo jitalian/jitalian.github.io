@@ -1,5 +1,5 @@
 // Site-wide effects: scroll reveal, nav scrollspy, typing headline,
-// particle background, and 3D tilt cards.
+// particle background, and cursor-spotlight cards.
 (function () {
   'use strict';
 
@@ -199,23 +199,22 @@
   }
 
   /* ----------------------------------------------------------
-     3D tilt on cards
+     Cursor spotlight on cards: a glow inside the card tracks the
+     mouse. Injected into the summary for <details> cards, since
+     their non-summary children are hidden while collapsed.
      ---------------------------------------------------------- */
-  if (finePointer && !reducedMotion) {
-    const MAX_TILT = 10; // degrees
-    document.querySelectorAll('.tilt').forEach(card => {
+  if (finePointer) {
+    document.querySelectorAll('.card').forEach(card => {
+      const host = card.matches('details') ? card.querySelector('summary') : card;
+      if (!host) return;
+      const glow = document.createElement('span');
+      glow.className = 'spotlight';
+      host.appendChild(glow);
+
       card.addEventListener('mousemove', e => {
         const rect = card.getBoundingClientRect();
-        const px = (e.clientX - rect.left) / rect.width - 0.5;
-        const py = (e.clientY - rect.top) / rect.height - 0.5;
-        // The slight scale-up keeps the card's edges under the pointer
-        // while tilted; without it, corner hovers shrink the edge away
-        // and fire a leave/enter flicker loop.
-        card.style.transform =
-          'perspective(900px) rotateX(' + (-py * MAX_TILT) + 'deg) rotateY(' + (px * MAX_TILT) + 'deg) scale(1.03)';
-      });
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = '';
+        card.style.setProperty('--mx', e.clientX - rect.left + 'px');
+        card.style.setProperty('--my', e.clientY - rect.top + 'px');
       });
     });
   }
