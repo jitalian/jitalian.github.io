@@ -3,81 +3,579 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Justin Italiano — software engineer building full-stack web and desktop applications."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
     />
     <link rel="stylesheet" href="style.css" />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Roboto"
-    />
     <title>Justin Italiano</title>
   </head>
   <body>
-    <nav>
-      <ul>
-        <li><a href="index.html">About Me</a></li>
-        <li><a href="experience.html">Experience</a></li>
-        <li><a href="projects.html">Projects</a></li>
-        <li><a href="contact.html">Contact Me</a></li>
+    <canvas id="particles" aria-hidden="true"></canvas>
+    <nav class="site-nav">
+      <a class="brand" href="#about">Justin<span>Italiano</span></a>
+      <ul class="nav-links">
+        <li><a href="#about" class="active">About</a></li>
+        <li><a href="#education">Education &amp; Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
         <li>
-          <a href="Justin%20Italiano%20Resume.pdf" target="_blank"
-            >Download Resume</a
-          >
+          <a
+            class="resume-btn"
+            href="Justin_Italiano_Resume.pdf"
+            target="_blank"
+            >Resume
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+              <path d="M12 16 6 10h4V3h4v7h4l-6 6zm-7 5v-2h14v2H5z" />
+            </svg>
+          </a>
         </li>
       </ul>
     </nav>
 
-    <div class="wrapper">
-      <header>
-        <div class="leftheader cursor-zoom">
-          <img src="img/profile_pic.jpg" alt="Picture of me!" />
-          <h1>Justin Italiano</h1>
-          <h2>Software Engineer</h2>
-          <div class="icon-links">
-            <a
-            href="https://www.linkedin.com/in/justin-italiano-52309489/"
-            target="blank" aria-label="LinkedIn Profile"><i class="fa fa-linkedin-square"></i
-          ></a>
-          <a href="https://www.github.com/jitalian" target="blank" aria-label="Github Profile"><i class="fa fa-github-square"></i
-          ></a>
-
+    <main>
+      <section id="about" class="page">
+        <header class="hero page-inner">
+          <div class="card profile-card cursor-zoom reveal">
+            <img src="img/profile_pic.jpg" alt="Picture of me!" />
+            <h1>Justin Italiano</h1>
+            <p class="typing-line">
+              <span id="typed">Software Engineer</span><span class="caret"></span>
+            </p>
+            <div class="icon-links">
+              <a
+                href="https://www.linkedin.com/in/justin-italiano-52309489/"
+                target="_blank"
+                rel="noopener"
+                aria-label="LinkedIn Profile"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"
+                  />
+                </svg>
+              </a>
+              <a
+                href="https://www.github.com/jitalian"
+                target="_blank"
+                rel="noopener"
+                aria-label="Github Profile"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"
+                  />
+                </svg>
+              </a>
+            </div>
           </div>
-
-        </div>
-        <div class="rightheader">
-          <div class="about cursor-zoom">
+          <div class="card about cursor-zoom reveal">
             <p>
-              Hi, I'm Justin. I'm a recent graduate from the MCIT program at
-              UPenn and I am currently looking for entry-level positions. During
-              my time at UPenn I developed strong programming skills, and a
-              passion for developing clean, efficient, and reliable code
-              through my work on projects in Python, Java, C and C++.
+              Hi, I'm Justin — a <strong>software engineer</strong> based in
+              Amherst, MA. Most recently I spent two and a half years at
+              <strong>FTL Labs Corporation</strong>, building full-stack
+              software across multiple SBIR research projects: web applications
+              with Python, Django, TypeScript, and React, desktop applications
+              with WPF (.NET), and services containerized and deployed with
+              Docker.
             </p>
             <p>
-              Before pursuing the MCIT degree at UPenn, I worked for several
-              years as a transportation engineer at the Delaware Valley Regional
-              Planning Commission where I was involved in transportation and air
-              quality modeling for the region.
+              At FTL Labs I led the company's first Department of
+              Transportation project — authoring the winning Phase I proposal
+              and serving as <strong>Principal Investigator</strong>,
+              coordinating with the government's technical point of contact and
+              delivering reports and presentations.
             </p>
             <p>
-              I am passionate about continuing to learn and develop my
-              programming and problem-solving skills as I embark on my new
-              career in software engineering.
+              Before software, I worked for several years as a transportation
+              engineer at the Delaware Valley Regional Planning Commission,
+              then earned a master's in computer and information technology
+              from the University of Pennsylvania. That blend of engineering
+              and programming shapes how I approach problems today.
             </p>
-
             <p>
               When I'm not coding you can find me hiking, biking, or playing
               classical music on the piano.
             </p>
-
             <p>Thanks for visiting my website and have a wonderful day!</p>
           </div>
+        </header>
+        <a class="scroll-cue" href="#education" aria-label="Scroll to next section">
+          Scroll
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 15.5 5.5 9l1.4-1.4 5.1 5.1 5.1-5.1L18.5 9z" />
+          </svg>
+        </a>
+      </section>
+
+      <section id="education" class="page" aria-labelledby="education-title">
+        <div class="page-inner">
+          <h2 class="section-title" id="education-title">Education</h2>
+          <div class="edu-grid">
+            <div class="card edu-card reveal">
+              <h3>M.S. Computer &amp; Information Technology</h3>
+              <p class="edu-school">University of Pennsylvania — Philadelphia, PA</p>
+              <p class="edu-meta"><span>August 2023</span><span>GPA: 3.84</span></p>
+            </div>
+            <div class="card edu-card reveal">
+              <h3>M.S. Civil Engineering</h3>
+              <p class="edu-school">University of Massachusetts — Amherst, MA</p>
+              <p class="edu-meta"><span>May 2019</span><span>GPA: 4.0</span></p>
+            </div>
+            <div class="card edu-card reveal">
+              <h3>B.S. Civil &amp; Environmental Engineering</h3>
+              <p class="edu-school">University of Massachusetts — Amherst, MA</p>
+              <p class="edu-meta"><span>December 2014</span><span>GPA: 3.53</span></p>
+            </div>
+          </div>
+          <div class="card coursework reveal">
+            <h3>Graduate Coursework</h3>
+            <ul class="skills">
+              <li>Artificial Intelligence</li>
+              <li>Big Data Analytics</li>
+              <li>Natural Language Processing</li>
+              <li>Networked Systems</li>
+              <li>Computer Systems Programming</li>
+              <li>Algorithms and Computation</li>
+              <li>Data Structures and Software Design</li>
+            </ul>
+          </div>
+          <h2 class="section-title" id="skills-title">Skills</h2>
+          <div class="skill-groups">
+            <div class="card skill-group reveal">
+              <h3>Languages</h3>
+              <ul class="skills">
+                <li>Python</li>
+                <li>Java</li>
+                <li>C</li>
+                <li>C++</li>
+                <li>JavaScript</li>
+                <li>TypeScript</li>
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>R</li>
+                <li>SQL</li>
+              </ul>
+            </div>
+            <div class="card skill-group reveal">
+              <h3>Frameworks &amp; Libraries</h3>
+              <ul class="skills">
+                <li>Django</li>
+                <li>React</li>
+                <li>PyTorch</li>
+                <li>WPF (.NET)</li>
+                <li>Pygame</li>
+              </ul>
+            </div>
+            <div class="card skill-group reveal">
+              <h3>Tools</h3>
+              <ul class="skills">
+                <li>Git</li>
+                <li>Docker</li>
+                <li>Excel</li>
+              </ul>
+            </div>
+          </div>
         </div>
-      </header>
-    </div>
-    <div class="cursor"></div>
+        <a class="scroll-cue" href="#experience" aria-label="Scroll to next section">
+          Scroll
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 15.5 5.5 9l1.4-1.4 5.1 5.1 5.1-5.1L18.5 9z" />
+          </svg>
+        </a>
+      </section>
+
+      <section id="experience" class="page" aria-labelledby="experience-title">
+        <div class="page-inner">
+        <h2 class="section-title" id="experience-title">Experience</h2>
+        <div class="timeline">
+          <details class="card job reveal">
+            <summary>
+              <div class="job-header">
+                <h2>
+                  <a href="https://ftllabs.com" target="_blank" rel="noopener"
+                    >Software Engineer &nearr;</a
+                  >
+                </h2>
+                <span class="job-meta">
+                  <span class="dates">February 2024 – June 2026</span>
+                  <span class="chev"
+                    ><span class="chev-text"></span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 15.5 5.5 9l1.4-1.4 5.1 5.1 5.1-5.1L18.5 9z" />
+                    </svg>
+                  </span>
+                </span>
+                <p class="company">FTL Labs Corporation — Amherst, MA</p>
+              </div>
+            </summary>
+            <ul>
+              <li>
+                Developed full-stack software across multiple SBIR (Small
+                Business Innovation Research) projects, building web
+                applications with Python, Django, JavaScript/TypeScript, and
+                React and desktop applications with WPF (.NET), and
+                containerizing and deploying services with Docker.
+              </li>
+              <li>
+                Led the company's first Department of Transportation (DOT)
+                project, authoring the winning Phase I proposal and expanding
+                the firm's work beyond its longstanding focus on Department of
+                Defense (DoD) contracts.
+              </li>
+              <li>
+                Served as the project's Principal Investigator, executing the
+                Phase I effort, coordinating meetings with the government
+                Technical Point of Contact (TPOC), writing reports, and
+                delivering presentations.
+              </li>
+            </ul>
+            <ul class="skills">
+              <li>Python</li>
+              <li>Django</li>
+              <li>React</li>
+              <li>TypeScript</li>
+              <li>WPF (.NET)</li>
+              <li>Docker</li>
+            </ul>
+          </details>
+
+          <details class="card job reveal">
+            <summary>
+              <div class="job-header">
+                <h2>
+                  <a href="https://www.dvrpc.org" target="_blank" rel="noopener"
+                    >Transportation Engineer &nearr;</a
+                  >
+                </h2>
+                <span class="job-meta">
+                  <span class="dates">May 2019 – June 2022</span>
+                  <span class="chev"
+                    ><span class="chev-text"></span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 15.5 5.5 9l1.4-1.4 5.1 5.1 5.1-5.1L18.5 9z" />
+                    </svg>
+                  </span>
+                </span>
+                <p class="company">
+                  Delaware Valley Regional Planning Commission (DVRPC) —
+                  Philadelphia, PA
+                </p>
+              </div>
+            </summary>
+            <ul>
+              <li>
+                Applied a complex regional travel demand model to obtain
+                forecasts for future traffic volumes and transit ridership in
+                the Delaware Valley region.
+              </li>
+              <li>
+                Developed a new, more efficient post-processing Python script
+                that processed model run results and tabulated them into Excel
+                files for later use in other analyses.
+              </li>
+              <li>
+                Diagnosed and fixed model crashes and other computer bugs.
+              </li>
+              <li>
+                Utilized MOVES, an emission modeling system, in conjunction
+                with the regional travel demand model to determine the effect
+                of transportation projects on regional air quality.
+              </li>
+            </ul>
+            <ul class="skills">
+              <li>Python</li>
+              <li>SQL</li>
+              <li>Excel</li>
+            </ul>
+          </details>
+
+          <details class="card job reveal">
+            <summary>
+              <div class="job-header">
+                <h2>
+                  <a href="https://www.umass.edu" target="_blank" rel="noopener"
+                    >Research Assistant &nearr;</a
+                  >
+                </h2>
+                <span class="job-meta">
+                  <span class="dates">January 2018 – May 2019</span>
+                  <span class="chev"
+                    ><span class="chev-text"></span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 15.5 5.5 9l1.4-1.4 5.1 5.1 5.1-5.1L18.5 9z" />
+                    </svg>
+                  </span>
+                </span>
+                <p class="company">University of Massachusetts — Amherst, MA</p>
+              </div>
+            </summary>
+            <ul>
+              <li>
+                Analyzed comprehensive operational data including mileage, GPS,
+                on-time-performance, and fueling data from the Pioneer Valley
+                Transit Authority Paratransit Van Service using R, SQL, and
+                Excel.
+              </li>
+              <li>
+                Developed a model to predict delay experienced by passengers
+                using the paratransit service.
+              </li>
+              <li>
+                Studied data from the Massachusetts Bay Transportation
+                Authority and used a clustering analysis to predict how a
+                passenger's choice of transportation was affected by an
+                experimental pilot program.
+              </li>
+            </ul>
+            <ul class="skills">
+              <li>R</li>
+              <li>SQL</li>
+              <li>Excel</li>
+            </ul>
+          </details>
+
+          <p class="timeline-label">Earlier — Transit Operations</p>
+
+          <div class="compact-grid">
+          <div class="card job compact reveal">
+            <div class="job-header">
+              <h2>
+                <a
+                  href="https://www.umass.edu/transportation/umass-transit"
+                  target="_blank"
+                  rel="noopener"
+                  >Driver Supervisor &nearr;</a
+                >
+              </h2>
+              <span class="dates">May 2011 – June 2018</span>
+              <p class="company">UMass Transit — Amherst, MA</p>
+            </div>
+            <p class="summary">
+              Supervised daily bus operations and incident response, trained
+              new drivers for their CDL road tests, and operated PVTA buses on
+              fixed routes.
+            </p>
+          </div>
+
+          <div class="card job compact reveal">
+            <div class="job-header">
+              <h2>
+                <a
+                  href="https://www.vineyardtransit.com/"
+                  target="_blank"
+                  rel="noopener"
+                  >Bus Driver &nearr;</a
+                >
+              </h2>
+              <span class="dates">Summers 2012 &amp; 2014</span>
+              <p class="company">Transit Connection Inc. — Edgartown, MA</p>
+            </div>
+            <p class="summary">
+              Operated buses on Martha's Vineyard during the peak tourist
+              season.
+            </p>
+          </div>
+
+          <div class="card job compact reveal">
+            <div class="job-header">
+              <h2>
+                <a
+                  href="https://peterpanbus.com/"
+                  target="_blank"
+                  rel="noopener"
+                  >Motorcoach Operator &nearr;</a
+                >
+              </h2>
+              <span class="dates">April 2013 – September 2013</span>
+              <p class="company">Peter Pan Bus Lines — Springfield, MA</p>
+            </div>
+            <p class="summary">
+              Operated coach buses throughout the Northeast, including NYC,
+              Hartford, and Boston.
+            </p>
+          </div>
+          </div>
+        </div>
+        </div>
+        <a class="scroll-cue" href="#projects" aria-label="Scroll to next section">
+          Scroll
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 15.5 5.5 9l1.4-1.4 5.1 5.1 5.1-5.1L18.5 9z" />
+          </svg>
+        </a>
+      </section>
+
+      <section id="projects" class="page" aria-labelledby="projects-title">
+        <div class="page-inner">
+        <h2 class="section-title" id="projects-title">Projects</h2>
+        <div class="project-grid">
+          <div class="card project reveal">
+            <a
+              class="image-link cursor-zoom"
+              href="https://github.com/jitalian/scrabble"
+              target="_blank"
+              rel="noopener"
+            >
+              <img src="img/scrabble.JPG" alt="Scrabble game screenshot" />
+            </a>
+            <h2>
+              <a
+                href="https://github.com/jitalian/scrabble"
+                target="_blank"
+                rel="noopener"
+                >Scrabble &nearr;</a
+              >
+            </h2>
+            <ul>
+              <li>
+                Created a scrabble game in Python using Pygame that enables
+                users to compete against the computer.
+              </li>
+              <li>
+                Implemented a trie data structure to store the dictionary and
+                facilitate fast lookup of words and prefixes.
+              </li>
+              <li>
+                Developed an algorithm that allows the computer to generate
+                high scoring moves extremely quickly.
+              </li>
+            </ul>
+            <ul class="skills">
+              <li>Python</li>
+              <li>Pygame</li>
+              <li>Algorithms</li>
+              <li>Data Structures</li>
+              <li>Git</li>
+            </ul>
+          </div>
+
+          <div class="card project reveal">
+            <h2>PennSearch</h2>
+            <ul>
+              <li>
+                Parsed network topology data and constructed a routing table
+                for each node using link state and distance vector routing
+                protocols in the NS-3 network simulator.
+              </li>
+              <li>
+                Implemented chord, a distributed hash table, as an overlay
+                network on top of the underlying routing protocol.
+              </li>
+              <li>
+                Built a keyword-based search engine on top of it that published
+                document metadata to the network and performed distributed
+                searches.
+              </li>
+            </ul>
+            <ul class="skills">
+              <li>C++</li>
+              <li>Networking</li>
+              <li>Git</li>
+              <li>Docker</li>
+            </ul>
+          </div>
+
+          <div class="card project reveal">
+            <h2>Sudoku Solver</h2>
+            <ul>
+              <li>
+                Designed a program that read a partially filled sudoku board
+                and used inference, the Arc Consistency (AC-3) algorithm, and
+                backtracking to efficiently find a solution.
+              </li>
+            </ul>
+            <ul class="skills">
+              <li>Python</li>
+              <li>Algorithms</li>
+              <li>Data Structures</li>
+            </ul>
+          </div>
+
+          <div class="card project reveal">
+            <h2>Covid-19 Data Analyzer</h2>
+            <ul>
+              <li>
+                Developed a Java program that parsed Covid-19 vaccination
+                rates, property values, and population demographics for
+                Philadelphia and performed various computations based on user
+                input.
+              </li>
+            </ul>
+            <ul class="skills">
+              <li>Java</li>
+              <li>Data Structures</li>
+            </ul>
+          </div>
+        </div>
+        </div>
+        <a class="scroll-cue" href="#contact" aria-label="Scroll to next section">
+          Scroll
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 15.5 5.5 9l1.4-1.4 5.1 5.1 5.1-5.1L18.5 9z" />
+          </svg>
+        </a>
+      </section>
+
+      <section id="contact" class="page" aria-labelledby="contact-title">
+        <div class="page-inner">
+        <h2 class="section-title" id="contact-title">Contact Me</h2>
+        <div class="card contact-card reveal">
+          <p>
+            Have a question, an opportunity, or just want to say hi? Send me a
+            message and I'll get back to you soon.
+          </p>
+          <form
+            action="https://formsubmit.co/9772e4620d310f410fb7743588e9354c"
+            method="POST"
+          >
+            <input
+              type="hidden"
+              name="_next"
+              value="https://justinitaliano.com/thanks.html"
+            />
+            <fieldset>
+              <label for="name">Your Name</label>
+              <input type="text" id="name" name="name" required />
+            </fieldset>
+            <fieldset>
+              <label for="email">Your Email</label>
+              <input type="email" id="email" name="email" required />
+            </fieldset>
+            <fieldset>
+              <label for="comments">Message</label>
+              <textarea id="comments" name="comments" required></textarea>
+            </fieldset>
+            <button type="submit">Send Message</button>
+          </form>
+        </div>
+        </div>
+        <a class="scroll-cue up" href="#about" aria-label="Back to top">
+          Top
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 15.5 5.5 9l1.4-1.4 5.1 5.1 5.1-5.1L18.5 9z" />
+          </svg>
+        </a>
+      </section>
+    </main>
+
+    <nav class="page-dots" aria-label="Page navigation">
+      <a href="#about" data-label="About" aria-label="About"></a>
+      <a href="#education" data-label="Education &amp; Skills" aria-label="Education and Skills"></a>
+      <a href="#experience" data-label="Experience" aria-label="Experience"></a>
+      <a href="#projects" data-label="Projects" aria-label="Projects"></a>
+      <a href="#contact" data-label="Contact" aria-label="Contact"></a>
+    </nav>
+
+    <div class="cursor"><span><p class="image-text"></p></span></div>
     <script src="cursor.js"></script>
+    <script src="effects.js"></script>
   </body>
 </html>
