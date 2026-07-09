@@ -1,49 +1,25 @@
-// Custom cursor: a solid dot that tracks the mouse exactly, plus a
-// teal ring that trails behind it with a slight lag.
+// Custom cursor: a solid dot that tracks the mouse and zooms over
+// elements marked .cursor-zoom.
 const cursor = document.querySelector('.cursor');
-const ring = document.querySelector('.cursor-ring');
 const zoomElements = document.querySelectorAll('.cursor-zoom');
 const isTouch = 'ontouchstart' in window || !window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-if (isTouch) {
-  cursor.style.display = 'none';
-  ring.style.display = 'none';
-} else {
-  cursor.style.display = 'none';
-  ring.style.display = 'none';
+cursor.style.display = 'none';
 
-  let mouseX = -100;
-  let mouseY = -100;
-  let ringX = -100;
-  let ringY = -100;
-
+if (!isTouch) {
   document.addEventListener('mousemove', event => {
-    mouseX = event.clientX;
-    mouseY = event.clientY;
     cursor.style.display = 'flex';
-    ring.style.display = 'block';
-    cursor.style.left = mouseX + 'px';
-    cursor.style.top = mouseY + 'px';
+    cursor.style.left = event.clientX + 'px';
+    cursor.style.top = event.clientY + 'px';
   });
-
-  // The ring eases toward the mouse each frame instead of snapping to it.
-  (function followMouse() {
-    ringX += (mouseX - ringX) * 0.16;
-    ringY += (mouseY - ringY) * 0.16;
-    ring.style.left = ringX + 'px';
-    ring.style.top = ringY + 'px';
-    requestAnimationFrame(followMouse);
-  })();
 
   zoomElements.forEach(element => {
     element.addEventListener('mouseover', () => {
       cursor.style.transform = 'translate(-50%, -50%) scale(10)';
-      ring.classList.add('grow');
     });
 
     element.addEventListener('mouseout', () => {
       cursor.style.transform = 'translate(-50%, -50%) scale(1)';
-      ring.classList.remove('grow');
     });
   });
 
@@ -68,12 +44,10 @@ if (isTouch) {
 
   window.addEventListener('mouseout', () => {
     cursor.style.display = 'none';
-    ring.style.display = 'none';
   });
 
   window.addEventListener('mouseover', event => {
     cursor.style.display = 'flex';
-    ring.style.display = 'block';
     cursor.style.left = event.clientX + 'px';
     cursor.style.top = event.clientY + 'px';
   });

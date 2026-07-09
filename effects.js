@@ -113,7 +113,7 @@
     const resize = () => {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
-      const count = Math.min(100, Math.floor((canvas.width * canvas.height) / 16000));
+      const count = Math.min(130, Math.floor((canvas.width * canvas.height) / 13000));
       particles = Array.from({ length: count }, () => ({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
@@ -162,7 +162,7 @@
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(98, 253, 226, 0.5)';
+        ctx.fillStyle = 'rgba(98, 253, 226, 0.65)';
         ctx.fill();
       }
 
@@ -175,7 +175,7 @@
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = 'rgba(129, 140, 248, ' + 0.2 * (1 - dist / LINK_DIST) + ')';
+            ctx.strokeStyle = 'rgba(129, 140, 248, ' + 0.3 * (1 - dist / LINK_DIST) + ')';
             ctx.lineWidth = 1;
             ctx.stroke();
           }
