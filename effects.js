@@ -71,6 +71,14 @@
   }
 
   /* ----------------------------------------------------------
+     Expandable job cards: external links in the summary should
+     navigate without toggling the card
+     ---------------------------------------------------------- */
+  document.querySelectorAll('details.job summary a').forEach(link => {
+    link.addEventListener('click', e => e.stopPropagation());
+  });
+
+  /* ----------------------------------------------------------
      Typing headline
      ---------------------------------------------------------- */
   const typed = document.getElementById('typed');

@@ -115,65 +115,117 @@
       </section>
 
       <section id="education" class="page" aria-labelledby="education-title">
-        <div class="split page-inner">
-          <div>
-            <h2 class="section-title" id="education-title">Education</h2>
-            <div class="edu-grid">
-          <div class="card edu-card tilt reveal">
-            <h3>M.S. Computer &amp; Information Technology</h3>
-            <p class="edu-school">University of Pennsylvania — Philadelphia, PA</p>
-            <p class="edu-meta"><span>August 2023</span><span>GPA: 3.84</span></p>
-          </div>
-          <div class="card edu-card tilt reveal">
-            <h3>M.S. Civil Engineering</h3>
-            <p class="edu-school">University of Massachusetts — Amherst, MA</p>
-            <p class="edu-meta"><span>May 2019</span><span>GPA: 4.0</span></p>
-          </div>
-          <div class="card edu-card tilt reveal">
-            <h3>B.S. Civil &amp; Environmental Engineering</h3>
-            <p class="edu-school">University of Massachusetts — Amherst, MA</p>
-            <p class="edu-meta"><span>December 2014</span><span>GPA: 3.53</span></p>
-          </div>
+        <div class="page-inner">
+          <h2 class="section-title" id="education-title">Education</h2>
+          <div class="edu-grid">
+            <div class="card edu-card tilt reveal">
+              <h3>M.S. Computer &amp; Information Technology</h3>
+              <p class="edu-school">University of Pennsylvania — Philadelphia, PA</p>
+              <p class="edu-meta"><span>August 2023</span><span>GPA: 3.84</span></p>
+            </div>
+            <div class="card edu-card tilt reveal">
+              <h3>M.S. Civil Engineering</h3>
+              <p class="edu-school">University of Massachusetts — Amherst, MA</p>
+              <p class="edu-meta"><span>May 2019</span><span>GPA: 4.0</span></p>
+            </div>
+            <div class="card edu-card tilt reveal">
+              <h3>B.S. Civil &amp; Environmental Engineering</h3>
+              <p class="edu-school">University of Massachusetts — Amherst, MA</p>
+              <p class="edu-meta"><span>December 2014</span><span>GPA: 3.53</span></p>
             </div>
           </div>
-          <div>
-            <h2 class="section-title" id="skills-title">Skills</h2>
-            <ul class="skills reveal">
-          <li>Python</li>
-          <li>Java</li>
-          <li>C</li>
-          <li>C++</li>
-          <li>JavaScript</li>
-          <li>TypeScript</li>
-          <li>HTML</li>
-          <li>CSS</li>
-          <li>R</li>
-          <li>SQL</li>
-          <li>Git</li>
-          <li>Docker</li>
-          <li>PyTorch</li>
-          <li>Django</li>
-          <li>React</li>
-          <li>WPF (.NET)</li>
+          <div class="card coursework tilt reveal">
+            <h3>Graduate Coursework</h3>
+            <ul class="skills">
+              <li>Artificial Intelligence</li>
+              <li>Big Data Analytics</li>
+              <li>Natural Language Processing</li>
+              <li>Networked Systems</li>
+              <li>Computer Systems Programming</li>
+              <li>Algorithms and Computation</li>
+              <li>Data Structures and Software Design</li>
             </ul>
           </div>
         </div>
+        <a class="scroll-cue" href="#skills" aria-label="Scroll to next section">
+          Scroll
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 15.5 5.5 9l1.4-1.4 5.1 5.1 5.1-5.1L18.5 9z" />
+          </svg>
+        </a>
+      </section>
+
+      <section id="skills" class="page" aria-labelledby="skills-title">
+        <div class="page-inner">
+          <h2 class="section-title" id="skills-title">Skills</h2>
+          <div class="skill-groups">
+            <div class="card skill-group tilt reveal">
+              <h3>Languages</h3>
+              <ul class="skills">
+                <li>Python</li>
+                <li>Java</li>
+                <li>C</li>
+                <li>C++</li>
+                <li>JavaScript</li>
+                <li>TypeScript</li>
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>R</li>
+                <li>SQL</li>
+              </ul>
+            </div>
+            <div class="card skill-group tilt reveal">
+              <h3>Frameworks &amp; Libraries</h3>
+              <ul class="skills">
+                <li>Django</li>
+                <li>React</li>
+                <li>PyTorch</li>
+                <li>WPF (.NET)</li>
+                <li>Pygame</li>
+              </ul>
+            </div>
+            <div class="card skill-group tilt reveal">
+              <h3>Tools</h3>
+              <ul class="skills">
+                <li>Git</li>
+                <li>Docker</li>
+                <li>Excel</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <a class="scroll-cue" href="#experience" aria-label="Scroll to next section">
+          Scroll
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 15.5 5.5 9l1.4-1.4 5.1 5.1 5.1-5.1L18.5 9z" />
+          </svg>
+        </a>
       </section>
 
       <section id="experience" class="page" aria-labelledby="experience-title">
         <div class="page-inner">
         <h2 class="section-title" id="experience-title">Experience</h2>
         <div class="timeline">
-          <div class="card job cursor-zoom tilt reveal">
-            <div class="job-header">
-              <h2>
-                <a href="https://ftllabs.com" target="_blank" rel="noopener"
-                  >Software Engineer &nearr;</a
-                >
-              </h2>
-              <span class="dates">February 2024 – June 2026</span>
-              <p class="company">FTL Labs Corporation — Amherst, MA</p>
-            </div>
+          <details class="card job cursor-zoom tilt reveal">
+            <summary>
+              <div class="job-header">
+                <h2>
+                  <a href="https://ftllabs.com" target="_blank" rel="noopener"
+                    >Software Engineer &nearr;</a
+                  >
+                </h2>
+                <span class="job-meta">
+                  <span class="dates">February 2024 – June 2026</span>
+                  <span class="chev"
+                    ><span class="chev-text"></span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 15.5 5.5 9l1.4-1.4 5.1 5.1 5.1-5.1L18.5 9z" />
+                    </svg>
+                  </span>
+                </span>
+                <p class="company">FTL Labs Corporation — Amherst, MA</p>
+              </div>
+            </summary>
             <ul>
               <li>
                 Developed full-stack software across multiple SBIR (Small
@@ -203,21 +255,31 @@
               <li>WPF (.NET)</li>
               <li>Docker</li>
             </ul>
-          </div>
+          </details>
 
-          <div class="card job cursor-zoom tilt reveal">
-            <div class="job-header">
-              <h2>
-                <a href="https://www.dvrpc.org" target="_blank" rel="noopener"
-                  >Transportation Engineer &nearr;</a
-                >
-              </h2>
-              <span class="dates">May 2019 – June 2022</span>
-              <p class="company">
-                Delaware Valley Regional Planning Commission (DVRPC) —
-                Philadelphia, PA
-              </p>
-            </div>
+          <details class="card job cursor-zoom tilt reveal">
+            <summary>
+              <div class="job-header">
+                <h2>
+                  <a href="https://www.dvrpc.org" target="_blank" rel="noopener"
+                    >Transportation Engineer &nearr;</a
+                  >
+                </h2>
+                <span class="job-meta">
+                  <span class="dates">May 2019 – June 2022</span>
+                  <span class="chev"
+                    ><span class="chev-text"></span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 15.5 5.5 9l1.4-1.4 5.1 5.1 5.1-5.1L18.5 9z" />
+                    </svg>
+                  </span>
+                </span>
+                <p class="company">
+                  Delaware Valley Regional Planning Commission (DVRPC) —
+                  Philadelphia, PA
+                </p>
+              </div>
+            </summary>
             <ul>
               <li>
                 Applied a complex regional travel demand model to obtain
@@ -243,18 +305,28 @@
               <li>SQL</li>
               <li>Excel</li>
             </ul>
-          </div>
+          </details>
 
-          <div class="card job cursor-zoom tilt reveal">
-            <div class="job-header">
-              <h2>
-                <a href="https://www.umass.edu" target="_blank" rel="noopener"
-                  >Research Assistant &nearr;</a
-                >
-              </h2>
-              <span class="dates">January 2018 – May 2019</span>
-              <p class="company">University of Massachusetts — Amherst, MA</p>
-            </div>
+          <details class="card job cursor-zoom tilt reveal">
+            <summary>
+              <div class="job-header">
+                <h2>
+                  <a href="https://www.umass.edu" target="_blank" rel="noopener"
+                    >Research Assistant &nearr;</a
+                  >
+                </h2>
+                <span class="job-meta">
+                  <span class="dates">January 2018 – May 2019</span>
+                  <span class="chev"
+                    ><span class="chev-text"></span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 15.5 5.5 9l1.4-1.4 5.1 5.1 5.1-5.1L18.5 9z" />
+                    </svg>
+                  </span>
+                </span>
+                <p class="company">University of Massachusetts — Amherst, MA</p>
+              </div>
+            </summary>
             <ul>
               <li>
                 Analyzed comprehensive operational data including mileage, GPS,
@@ -278,10 +350,11 @@
               <li>SQL</li>
               <li>Excel</li>
             </ul>
-          </div>
+          </details>
 
           <p class="timeline-label">Earlier — Transit Operations</p>
 
+          <div class="compact-grid">
           <div class="card job compact cursor-zoom reveal">
             <div class="job-header">
               <h2>
@@ -339,8 +412,15 @@
               Hartford, and Boston.
             </p>
           </div>
+          </div>
         </div>
         </div>
+        <a class="scroll-cue" href="#projects" aria-label="Scroll to next section">
+          Scroll
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 15.5 5.5 9l1.4-1.4 5.1 5.1 5.1-5.1L18.5 9z" />
+          </svg>
+        </a>
       </section>
 
       <section id="projects" class="page" aria-labelledby="projects-title">
@@ -446,6 +526,12 @@
           </div>
         </div>
         </div>
+        <a class="scroll-cue" href="#contact" aria-label="Scroll to next section">
+          Scroll
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 15.5 5.5 9l1.4-1.4 5.1 5.1 5.1-5.1L18.5 9z" />
+          </svg>
+        </a>
       </section>
 
       <section id="contact" class="page" aria-labelledby="contact-title">
@@ -481,12 +567,19 @@
           </form>
         </div>
         </div>
+        <a class="scroll-cue up" href="#about" aria-label="Back to top">
+          Top
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 15.5 5.5 9l1.4-1.4 5.1 5.1 5.1-5.1L18.5 9z" />
+          </svg>
+        </a>
       </section>
     </main>
 
     <nav class="page-dots" aria-label="Page navigation">
       <a href="#about" data-label="About" aria-label="About"></a>
-      <a href="#education" data-label="Education &amp; Skills" aria-label="Education and Skills"></a>
+      <a href="#education" data-label="Education" aria-label="Education"></a>
+      <a href="#skills" data-label="Skills" aria-label="Skills"></a>
       <a href="#experience" data-label="Experience" aria-label="Experience"></a>
       <a href="#projects" data-label="Projects" aria-label="Projects"></a>
       <a href="#contact" data-label="Contact" aria-label="Contact"></a>
