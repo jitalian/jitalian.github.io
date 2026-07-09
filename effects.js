@@ -78,6 +78,21 @@
     link.addEventListener('click', e => e.stopPropagation());
   });
 
+  // While any job card is expanded the experience page outgrows the
+  // viewport, and mandatory snapping yanks the scroll near its bottom.
+  // Relax to proximity snapping until everything is collapsed again.
+  const jobCards = document.querySelectorAll('details.job');
+  const updateSnap = () => {
+    if (window.innerWidth <= 720) {
+      document.documentElement.style.scrollSnapType = '';
+      return;
+    }
+    const anyOpen = document.querySelector('details.job[open]');
+    document.documentElement.style.scrollSnapType = anyOpen ? 'y proximity' : '';
+  };
+  jobCards.forEach(card => card.addEventListener('toggle', updateSnap));
+  window.addEventListener('resize', updateSnap);
+
   /* ----------------------------------------------------------
      Typing headline
      ---------------------------------------------------------- */

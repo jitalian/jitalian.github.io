@@ -36,6 +36,18 @@ if (!isTouch) {
     });
   });
 
+  // Over the page-dot navigator the dot shrinks to a pin so it
+  // doesn't cover the dots' own hover state
+  document.querySelectorAll('.page-dots a').forEach(dot => {
+    dot.addEventListener('mouseover', () => {
+      cursor.style.transform = 'translate(-50%, -50%) scale(0.35)';
+    });
+
+    dot.addEventListener('mouseout', () => {
+      cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+    });
+  });
+
   const imageLinks = document.querySelectorAll('.image-link');
   const cursorText = document.querySelector('.image-text');
 
