@@ -1,26 +1,50 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
     <title>Thank You!</title>
-</head>
-<body>
-    <ul class="nav">
-        <li><a href="index.html">About Me</a></li>
+  </head>
+  <body>
+    <canvas id="particles" aria-hidden="true"></canvas>
+    <nav class="site-nav">
+      <a class="brand" href="index.html">Justin<span>Italiano</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">About</a></li>
         <li><a href="experience.html">Experience</a></li>
         <li><a href="projects.html">Projects</a></li>
-        <li><a href="contact.html">Contact Me</a></li>
+        <li><a href="contact.html">Contact</a></li>
         <li>
-          <a href="Justin Italiano Resume.pdf" target="_blank">Download Resume</a>
+          <a
+            class="resume-btn"
+            href="Justin_Italiano_Resume.pdf"
+            target="_blank"
+            >Resume
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+              <path d="M12 16 6 10h4V3h4v7h4l-6 6zm-7 5v-2h14v2H5z" />
+            </svg>
+          </a>
         </li>
       </ul>
-      <div class="wrapper">
-        <h1>Thanks for contacting me, I'll be in touch soon!</h1>
-      </div>
+    </nav>
 
-      <div class="cursor"></div>
-      <script src="cursor.js"></script>
-</body>
+    <div class="wrapper">
+      <div class="thanks reveal">
+        <h1>Thanks for contacting me, I'll be in touch soon!</h1>
+        <a class="home-link" href="index.html">&larr; Back to home</a>
+      </div>
+    </div>
+
+    <div class="cursor-ring"></div>
+    <div class="cursor"><span><p class="image-text"></p></span></div>
+    <script src="cursor.js"></script>
+    <script src="effects.js"></script>
+  </body>
 </html>

@@ -3,139 +3,216 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" type="text/css" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Roboto"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
     />
+    <link rel="stylesheet" href="style.css" />
     <title>Justin Italiano - Experience</title>
   </head>
   <body>
-    <nav>
-      <ul>
-        <li><a href="index.html">About Me</a></li>
-        <li><a href="experience.html">Experience</a></li>
+    <canvas id="particles" aria-hidden="true"></canvas>
+    <nav class="site-nav">
+      <a class="brand" href="index.html">Justin<span>Italiano</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">About</a></li>
+        <li><a href="experience.html" class="active">Experience</a></li>
         <li><a href="projects.html">Projects</a></li>
-        <li><a href="contact.html">Contact Me</a></li>
+        <li><a href="contact.html">Contact</a></li>
         <li>
-          <a href="Justin Italiano Resume.pdf" target="_blank">Download Resume</a>
+          <a
+            class="resume-btn"
+            href="Justin_Italiano_Resume.pdf"
+            target="_blank"
+            >Resume
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+              <path d="M12 16 6 10h4V3h4v7h4l-6 6zm-7 5v-2h14v2H5z" />
+            </svg>
+          </a>
         </li>
       </ul>
     </nav>
+
     <div class="wrapper">
-      <div class="job cursor-zoom">
-        <a class="mylink" href="https://www.dvrpc.org" target="_blank"
-          ><h2>Transportation Engineer &nearr;</h2></a
-        >
-        <h3>
-          Delaware Valley Regional Planning Commission (DVPRC) - Philadelphia,
-          PA
-        </h3>
-        <h3>May 2019 - June 2022</h3>
-        <ul>
-          <li>
-            Applied a complex regional travel demand model to obtain forecasts
-            for future traffic volumes and transit ridership in the Delaware
-            Valley region.
-          </li>
-          <li>
-            Developed a new post-processing Python script that read model run
-            results and tabulated them into Excel files for later use in other
-            analyses.
-          </li>
-          <li>Diagnosed and fixed model crashes and other computer bugs.</li>
-          <li>
-            Utilized MOVES, an emission modeling system, in conjunction with the
-            regional travel demand model to determine the effect of
-            transportation projects on regional air quality.
-          </li>
-        </ul>
-        <ul class="skills">
-          <li>SQL</li>
-          <li>Python</li>
-          <li>Excel</li>
-        </ul>
-      </div>
-      <div class="job cursor-zoom">
-        <a class="mylink" href="https://www.umass.edu" target="_blank"
-          ><h2>Research Assistant &nearr;</h2></a
-        >
-        <h3>University of Massachusetts - Amherst, MA</h3>
-        <h3>January 2018 - May 2019</h3>
-        <ul>
-          <li>
-            Analyzed comprehensive operational data including mileage, GPS,
-            on-time-performance, and fueling data from the Pioneer Valley
-            Transit Authority Paratransit Van Service using R, SQL, and Excel.
-          </li>
-          <li>
-            Developed a model to predict delay experienced by passengers using
-            the paratransit service.
-          </li>
-          <li>
-            Studied data from the Massachusetts Bay Transportation Authority and
-            used a clustering analysis to predict how a passenger's choice of
-            transportation was affected by an experimental pilot program.
-          </li>
-        </ul>
-        <ul class="skills">
-          <li>SQL</li>
-          <li>R</li>
-          <li>Excel</li>
-        </ul>
-      </div>
-      <div class="job cursor-zoom">
-        <a
-          class="mylink"
-          href="https://www.umass.edu/transportation/umass-transit"
-          target="_blank"
-          ><h2>Driver Supervisor&nearr;</h2></a
-        >
-        <h3>UMass Transit - Amherst, MA</h3>
-        <h3>May 2011 - June 2018</h3>
-        <ul>
-          <li>
-            Supervised the daily operation of buses on the road and coordinate
-            the appropriate response for all accidents and incidents.
-          </li>
-          <li>
-            Taught new employees how to safety operate a commercial vehicle and
-            prepared them to take their CDL road.
-          </li>
-          <li>Operated PVTA buses on fixed route schedules.</li>
-        </ul>
-      </div>
-      <div class="job cursor-zoom">
-        <a
-          class="mylink"
-          href="https://www.vineyardtransit.com/"
-          target="_blank"
-          ><h2>Bus Driver &nearr;</h2></a
-        >
-        <h3>Transit Connection Inc. - Edgartown, MA</h3>
-        <h3>May 2014 - August 2014</h3>
-        <ul>
-          <li>
-            Operated buses on Martha's Vineyard during the peak tourist season
-            in 2012 and 2014
-          </li>
-        </ul>
-      </div>
-      <div class="job cursor-zoom">
-        <a class="mylink" href="https://peterpanbus.com/" target="_blank"
-          ><h2>Motorcoach Operator &nearr;</h2></a
-        >
-        <h3>Peter Pan Bus Lines - Springfield, MA</h3>
-        <h3>April 2013 - September 2013</h3>
-        <ul>
-          <li>
-            Operated coach buses throughout the Northeast including NYC,
+      <h2 class="section-title page-title">Experience</h2>
+      <div class="timeline">
+        <div class="card job cursor-zoom tilt reveal">
+          <div class="job-header">
+            <h2>
+              <a href="https://ftllabs.com" target="_blank" rel="noopener"
+                >Software Engineer &nearr;</a
+              >
+            </h2>
+            <span class="dates">February 2024 – June 2026</span>
+            <p class="company">FTL Labs Corporation — Amherst, MA</p>
+          </div>
+          <ul>
+            <li>
+              Developed full-stack software across multiple SBIR (Small
+              Business Innovation Research) projects, building web applications
+              with Python, Django, JavaScript/TypeScript, and React and desktop
+              applications with WPF (.NET), and containerizing and deploying
+              services with Docker.
+            </li>
+            <li>
+              Led the company's first Department of Transportation (DOT)
+              project, authoring the winning Phase I proposal and expanding the
+              firm's work beyond its longstanding focus on Department of
+              Defense (DoD) contracts.
+            </li>
+            <li>
+              Served as the project's Principal Investigator, executing the
+              Phase I effort, coordinating meetings with the government
+              Technical Point of Contact (TPOC), writing reports, and
+              delivering presentations.
+            </li>
+          </ul>
+          <ul class="skills">
+            <li>Python</li>
+            <li>Django</li>
+            <li>React</li>
+            <li>TypeScript</li>
+            <li>WPF (.NET)</li>
+            <li>Docker</li>
+          </ul>
+        </div>
+
+        <div class="card job cursor-zoom tilt reveal">
+          <div class="job-header">
+            <h2>
+              <a href="https://www.dvrpc.org" target="_blank" rel="noopener"
+                >Transportation Engineer &nearr;</a
+              >
+            </h2>
+            <span class="dates">May 2019 – June 2022</span>
+            <p class="company">
+              Delaware Valley Regional Planning Commission (DVRPC) —
+              Philadelphia, PA
+            </p>
+          </div>
+          <ul>
+            <li>
+              Applied a complex regional travel demand model to obtain
+              forecasts for future traffic volumes and transit ridership in the
+              Delaware Valley region.
+            </li>
+            <li>
+              Developed a new, more efficient post-processing Python script
+              that processed model run results and tabulated them into Excel
+              files for later use in other analyses.
+            </li>
+            <li>Diagnosed and fixed model crashes and other computer bugs.</li>
+            <li>
+              Utilized MOVES, an emission modeling system, in conjunction with
+              the regional travel demand model to determine the effect of
+              transportation projects on regional air quality.
+            </li>
+          </ul>
+          <ul class="skills">
+            <li>Python</li>
+            <li>SQL</li>
+            <li>Excel</li>
+          </ul>
+        </div>
+
+        <div class="card job cursor-zoom tilt reveal">
+          <div class="job-header">
+            <h2>
+              <a href="https://www.umass.edu" target="_blank" rel="noopener"
+                >Research Assistant &nearr;</a
+              >
+            </h2>
+            <span class="dates">January 2018 – May 2019</span>
+            <p class="company">University of Massachusetts — Amherst, MA</p>
+          </div>
+          <ul>
+            <li>
+              Analyzed comprehensive operational data including mileage, GPS,
+              on-time-performance, and fueling data from the Pioneer Valley
+              Transit Authority Paratransit Van Service using R, SQL, and
+              Excel.
+            </li>
+            <li>
+              Developed a model to predict delay experienced by passengers
+              using the paratransit service.
+            </li>
+            <li>
+              Studied data from the Massachusetts Bay Transportation Authority
+              and used a clustering analysis to predict how a passenger's
+              choice of transportation was affected by an experimental pilot
+              program.
+            </li>
+          </ul>
+          <ul class="skills">
+            <li>R</li>
+            <li>SQL</li>
+            <li>Excel</li>
+          </ul>
+        </div>
+
+        <p class="timeline-label">Earlier — Transit Operations</p>
+
+        <div class="card job compact cursor-zoom reveal">
+          <div class="job-header">
+            <h2>
+              <a
+                href="https://www.umass.edu/transportation/umass-transit"
+                target="_blank"
+                rel="noopener"
+                >Driver Supervisor &nearr;</a
+              >
+            </h2>
+            <span class="dates">May 2011 – June 2018</span>
+            <p class="company">UMass Transit — Amherst, MA</p>
+          </div>
+          <p class="summary">
+            Supervised daily bus operations and incident response, trained new
+            drivers for their CDL road tests, and operated PVTA buses on fixed
+            routes.
+          </p>
+        </div>
+
+        <div class="card job compact cursor-zoom reveal">
+          <div class="job-header">
+            <h2>
+              <a
+                href="https://www.vineyardtransit.com/"
+                target="_blank"
+                rel="noopener"
+                >Bus Driver &nearr;</a
+              >
+            </h2>
+            <span class="dates">Summers 2012 &amp; 2014</span>
+            <p class="company">Transit Connection Inc. — Edgartown, MA</p>
+          </div>
+          <p class="summary">
+            Operated buses on Martha's Vineyard during the peak tourist season.
+          </p>
+        </div>
+
+        <div class="card job compact cursor-zoom reveal">
+          <div class="job-header">
+            <h2>
+              <a href="https://peterpanbus.com/" target="_blank" rel="noopener"
+                >Motorcoach Operator &nearr;</a
+              >
+            </h2>
+            <span class="dates">April 2013 – September 2013</span>
+            <p class="company">Peter Pan Bus Lines — Springfield, MA</p>
+          </div>
+          <p class="summary">
+            Operated coach buses throughout the Northeast, including NYC,
             Hartford, and Boston.
-          </li>
-        </ul>
+          </p>
+        </div>
       </div>
     </div>
-    <div class="cursor"></div>
+
+    <div class="cursor-ring"></div>
+    <div class="cursor"><span><p class="image-text"></p></span></div>
     <script src="cursor.js"></script>
+    <script src="effects.js"></script>
   </body>
 </html>

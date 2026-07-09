@@ -3,92 +3,143 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" type="text/css" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Roboto"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
     />
-    <title>Justin Italiano - Experience</title>
+    <link rel="stylesheet" href="style.css" />
+    <title>Justin Italiano - Projects</title>
   </head>
   <body>
-    <nav>
-      <ul>
-        <li><a href="index.html">About Me</a></li>
+    <canvas id="particles" aria-hidden="true"></canvas>
+    <nav class="site-nav">
+      <a class="brand" href="index.html">Justin<span>Italiano</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">About</a></li>
         <li><a href="experience.html">Experience</a></li>
-        <li><a href="projects.html">Projects</a></li>
-        <li><a href="contact.html">Contact Me</a></li>
+        <li><a href="projects.html" class="active">Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
         <li>
-          <a href="Justin Italiano Resume.pdf" target="_blank">Download Resume</a>
+          <a
+            class="resume-btn"
+            href="Justin_Italiano_Resume.pdf"
+            target="_blank"
+            >Resume
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+              <path d="M12 16 6 10h4V3h4v7h4l-6 6zm-7 5v-2h14v2H5z" />
+            </svg>
+          </a>
         </li>
       </ul>
     </nav>
+
     <div class="wrapper">
-      <div class="project cursor-zoom">
-        <a class="mylink" href="http://github.com/jitalian/scrabble" target="_blank"
-        ><h2>Scrabble &nearr;</h2></a>
-        <a href="http://github.com/jitalian/scrabble" target="_blank"><img class="project image-link" src="img/scrabble.JPG" alt="Scabble Game">
-      </a>
+      <h2 class="section-title page-title">Projects</h2>
+      <div class="project-grid">
+        <div class="card project cursor-zoom tilt reveal">
+          <h2>
+            <a
+              href="https://github.com/jitalian/scrabble"
+              target="_blank"
+              rel="noopener"
+              >Scrabble &nearr;</a
+            >
+          </h2>
+          <a
+            class="image-link"
+            href="https://github.com/jitalian/scrabble"
+            target="_blank"
+            rel="noopener"
+          >
+            <img src="img/scrabble.JPG" alt="Scrabble game screenshot" />
+          </a>
+          <ul>
+            <li>
+              Created a scrabble game in Python using Pygame that enables users
+              to compete against the computer.
+            </li>
+            <li>
+              Implemented a trie data structure to store the dictionary and
+              facilitate fast lookup of words and prefixes.
+            </li>
+            <li>
+              Developed an algorithm that allows the computer to generate high
+              scoring moves extremely quickly.
+            </li>
+          </ul>
+          <ul class="skills">
+            <li>Python</li>
+            <li>Pygame</li>
+            <li>Algorithms</li>
+            <li>Data Structures</li>
+            <li>Git</li>
+          </ul>
+        </div>
 
-        <ul>
-          <li>
-            Created a scrabble game in Python using Pygame that enabled a user to compete against the computer.
-          </li>
-          <li>
-            Implemented a trie data structure to store the dictionary and facilitate fast lookup of words and prefixes.
-          </li>
-          <li>Developed an algorithm that allowed the computer to generate high scoring moves extremely quickly.</li>
-        </ul>
-        <ul class="skills">
-          <li>Python</li>
-          <li>Pygame</li>
-          <li>Algorithms</li>
-          <li>Data Structures</li>
-          <li>Git</li>
-        </ul>
-      </div>
-      <div class="project cursor-zoom">
-        <h2 class="nolink">Sudoku Solver</h2>
+        <div class="card project cursor-zoom tilt reveal">
+          <h2>PennSearch</h2>
+          <ul>
+            <li>
+              Parsed network topology data and constructed a routing table for
+              each node using link state and distance vector routing protocols
+              in the NS-3 network simulator.
+            </li>
+            <li>
+              Implemented chord, a distributed hash table, as an overlay
+              network on top of the underlying routing protocol.
+            </li>
+            <li>
+              Built a keyword-based search engine on top of it that published
+              document metadata to the network and performed distributed
+              searches.
+            </li>
+          </ul>
+          <ul class="skills">
+            <li>C++</li>
+            <li>Networking</li>
+            <li>Git</li>
+            <li>Docker</li>
+          </ul>
+        </div>
 
-        <ul>
-          <li>
-            Designed a program that read a partially filled sudoku board and used inference, the Arc Consistency (AC-3) algorithm, and backtracking to efficiently find a solution.</li>
-        </ul>
-        <ul class="skills">
-          <li>Python</li>
-          <li>Algorithms</li>
-          <li>Data Structures</li>
-        </ul>
-      </div>
-      <div class="project cursor-zoom">
-        <h2 class="nolink">PennSearch</h2>
+        <div class="card project cursor-zoom tilt reveal">
+          <h2>Sudoku Solver</h2>
+          <ul>
+            <li>
+              Designed a program that read a partially filled sudoku board and
+              used inference, the Arc Consistency (AC-3) algorithm, and
+              backtracking to efficiently find a solution.
+            </li>
+          </ul>
+          <ul class="skills">
+            <li>Python</li>
+            <li>Algorithms</li>
+            <li>Data Structures</li>
+          </ul>
+        </div>
 
-        <ul>
-          <li>
-            Parsed network topology data and constructed a routing table for each node using link state and distance vector routing protocols in the NS-3 network simulator.</li>
-            <li>Implemented chord, a distributed hash table, as an overlay network on top of the underlying routing protocol.</li>
-            <li>Built a distributed hash table keyword-based search engine that read metadata files containing documents and keywords, published the data to the network, and performed distributed searches using chord.</li>
-        </ul>
-        <ul class="skills">
-          <li>C++</li>
-          <li>Networking</li>
-          <li>Git</li>
-          <li>Docker</li>
-        </ul>
-      </div>
-      <div class="project cursor-zoom">
-        <h2 class="nolink">Covid 19 Data Analyzer</h2>
-
-        <ul>
-          <li>
-            Developed a Java program that parsed Covid-19 vaccination rates, property values, and population demographics for Philadelphia and performed various computations based on user input.</li>
-        </ul>
-        <ul class="skills">
-          <li>Java</li>
-          <li>Data Structures</li>
-        </ul>
+        <div class="card project cursor-zoom tilt reveal">
+          <h2>Covid-19 Data Analyzer</h2>
+          <ul>
+            <li>
+              Developed a Java program that parsed Covid-19 vaccination rates,
+              property values, and population demographics for Philadelphia and
+              performed various computations based on user input.
+            </li>
+          </ul>
+          <ul class="skills">
+            <li>Java</li>
+            <li>Data Structures</li>
+          </ul>
+        </div>
       </div>
     </div>
+
+    <div class="cursor-ring"></div>
     <div class="cursor"><span><p class="image-text"></p></span></div>
     <script src="cursor.js"></script>
+    <script src="effects.js"></script>
   </body>
 </html>
